@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add Player</title>
+</head>
+<body>
+<h2>Add Volleyball Player</h2>
+
+<p><a href="/">Back to Home</a></p>
+
+<h3>Current Players</h3>
+{% if players %}
+    <table border="1">
+        <tr>
+            <th>Player ID</th>
+            <th>Name</th>
+            <th>Date Joined</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Contact Person</th>
+            <th>Actions</th>
+        </tr>
+        {% for player in players %}
+        <tr>
+            <td>{{ player.player_id }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ player.date_joined }}</td>
+            <td>{{ player.position }}</td>
+            <td>${{ player.salary }}</td>
+            <td>{{ player.contact_person }}</td>
+            <td>
+                <a href="/edit_player/{{ player.player_id }}/">Edit</a> |
+                <a href="/delete_player/{{ player.player_id }}/">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No players added yet.</p>
+{% endif %}
+
+<h3>Add New Player</h3>
+<form method="POST">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Add Player</button>
+</form>
+
+</body>
+</html>

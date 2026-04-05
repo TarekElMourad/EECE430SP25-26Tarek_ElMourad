@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>View Players</title>
+</head>
+<body>
+<h2>All Volleyball Players</h2>
+
+<p><a href="/">Back to Home</a></p>
+
+{% if players %}
+    <table border="1">
+        <tr>
+            <th>Player ID</th>
+            <th>Name</th>
+            <th>Date Joined</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Contact Person</th>
+            <th>Actions</th>
+        </tr>
+        {% for player in players %}
+        <tr>
+            <td>{{ player.player_id }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ player.date_joined }}</td>
+            <td>{{ player.position }}</td>
+            <td>${{ player.salary }}</td>
+            <td>{{ player.contact_person }}</td>
+            <td>
+                <a href="/edit_player/{{ player.player_id }}/">Edit</a> |
+                <a href="/delete_player/{{ player.player_id }}/">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No players in the system.</p>
+{% endif %}
+
+<p><a href="/add_player/">Add New Player</a></p>
+
+</body>
+</html>

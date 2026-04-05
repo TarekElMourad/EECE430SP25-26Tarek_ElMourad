@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Player</title>
+</head>
+<body>
+<h2>Delete Volleyball Player</h2>
+
+<p><a href="/">Back to Home</a></p>
+
+<h3>Confirm Delete: {{ player.name }}</h3>
+<p>Are you sure you want to delete this player?</p>
+
+<table border="1">
+    <tr>
+        <td>Player ID:</td>
+        <td>{{ player.player_id }}</td>
+    </tr>
+    <tr>
+        <td>Name:</td>
+        <td>{{ player.name }}</td>
+    </tr>
+    <tr>
+        <td>Date Joined:</td>
+        <td>{{ player.date_joined }}</td>
+    </tr>
+    <tr>
+        <td>Position:</td>
+        <td>{{ player.position }}</td>
+    </tr>
+    <tr>
+        <td>Salary:</td>
+        <td>${{ player.salary }}</td>
+    </tr>
+    <tr>
+        <td>Contact Person:</td>
+        <td>{{ player.contact_person }}</td>
+    </tr>
+</table>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Confirm Delete</button>
+</form>
+
+<p><a href="/view_players/">Cancel</a></p>
+
+</body>
+</html>
